@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <title>Minha Empresa</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css.css">
+        <script>
+            fetch('cabecalho.html')
+            .then(resp => resp.text())
+            .then(html => document.getElementById('menu').innerHTML = html);
+            fetch('rodape.html')
+            .then(resp => resp.text())
+            .then(html => document.getElementById('disclaimer').innerHTML = html);
+            let emprestimoData ={
+                banco: "",
+                diaatual: "",
+                prazo: "",
+                juros: "",
+                iofadicional: "",
+                iofdiária: "",
+                total: ""
+            };
+            function saveData(){
+                emprestimoData.banco = document.getElementById('banco').value;
+                emprestimoData.diaatual = document.getElementById('hoje').value;
+                emprestimoData.prazo = document.getElementById('prazo').value;
+                emprestimoData.juros = document.getElementById('juros').value;
+                emprestimoData.iofadicional = document.getElementById('adicional').value;
+                emprestimoData.iofdiaria = document.getElementById('diaria').value;
+                emprestimoData.total = document.getElementById('total').value;
+                
+                localStorage.setItem('emprestimo_data', JSON.stringify(saveData));
+            }
+        </script>
+    </head>
+    <body>
+        <div id="menu"></div>
+        <form class="pulinho" method="get" action="minhaempresa.html">
+            <table style="">
+                <tr>
+                    <th>Nome do Banco</th>
+                    <th>Data do Empréstimo</th>
+                    <th>Prazo Final de Pagamento</th>
+                    <th>Taxa de Juros</th>
+                    <th>IOF Adicional</th>
+                    <th>IOF Diária</th>
+                    <th>Total a ser pago</th>
+                </tr>
+                <tr>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                </tr>
+                <tr>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                    <td><input type="text" id="banco" class="container"></td>
+                </tr>
+            </table>
+            <!--<label for="banco">Nome do banco:</label>
+            <input type="text" id="banco" class="container">-->
+        </form>
+        <div id="disclaimer"></div>
+    </body>
+</html>
